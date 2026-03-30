@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>World Time</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="World Time - Check the current time in different cities around the world.">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <p id="local">Loading...</p>
+    <div id="output"></div>
+
+    <script>
+        var cities = [
+            {name: "Argentina", offset: -3, flag: "Argentina.png"},
+            {name: "Australia", offset: 10, flag: "Australia.png"},
+            {name: "Austria", offset: 1, flag: "Austria.png"},
+            {name: "Brazil", offset: -3, flag: "Brazil.png"},
+            {name: "Canada", offset: -5, flag: "Canada.png"},
+            {name: "China", offset: 8, flag: "China.png"},
+            {name: "Denmark", offset: 1, flag: "Denmark.png"},
+            {name: "Egypt", offset: 2, flag: "Egypt.png"},
+            {name: "Finland", offset: 2, flag: "Finland.png"},
+            {name: "France", offset: 1, flag: "France.png"},
+            {name: "Germany", offset: 1, flag: "Germany.png"},
+            {name: "Greece", offset: 2, flag: "Grecee.png"},
+            {name: "India", offset: 5.5, flag: "India.png"},
+            {name: "Indonesia", offset: 7, flag: "Indonesia.png"},
+            {name: "Italy", offset: 1, flag: "Italy.png"},
+            {name: "Japan", offset: 9, flag: "Japan.png"},
+            {name: "Malaysia", offset: 8, flag: "Malaysia.png"},
+            {name: "Nigeria", offset: 1, flag: "Nigeria.png"},
+            {name: "Norway", offset: 1, flag: "Norway.png"},
+            {name: "Poland", offset: 1, flag: "Poland.png"},
+            {name: "Portugal", offset: 0, flag: "Portugal.png"},
+            {name: "Russia", offset: 3, flag: "Russia.png"},
+            {name: "Singapore", offset: 8, flag: "Singapore.png"},
+            {name: "Stockholm", offset: 1, flag: "Sweden.png"},
+            {name: "Sydney", offset: 10, flag: "Australia.png"},
+            {name: "Tokyo", offset: 9, flag: "Japan.png"},
+            {name: "Toronto", offset: -5, flag: "Canada.png"},
+            {name: "Vienna", offset: 1, flag: "Austria.png"},
+            {name: "Warsaw", offset: 1, flag: "Poland.png"},
+            {name: "Zurich", offset: 1, flag: "Switzerland.png"},
+            {name: "Harare" , offset: 2, flag: "Zimbabwe.png"},
+        ];
+
+        cities.sort(compare);
+
+        function compare(a, b){
+            var cityA = a.name.toUpperCase();
+            var cityB = b.name.toUpperCase();
+
+            var comparison = 0;
+            if(cityA > cityB){
+                comparison = 1;
+            } else if (cityA < cityB){
+                comparison = -1;
+            }
+            return comparison;
+        }
+        
+        function getUtcTime() { 
+            var dt = new Date();
+            var utcOffset = dt.getTimezoneOffset() * 60000;                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     
+            var utcTime = new Date(dt.getTime() + utcOffset);
+            return utcTime.getTime();
+        }
+
+        function getCurrentTime(offset) {
+            var utcTime = getUtcTime();
+            var cityTime = new Date(utcTime + (offset * 3600000));
+            return cityTime.toLocaleTimeString();
+        }
+
+        function displayWorldTime(){
+            var dt = new Date();
+            document.getElementById("local").innerHTML = "local time : " + dt.toLocaleTimeString();
+            
+            var output = `<table id="cities">`;
+            output += `
+                    <tr>
+                        <th class="col1"></th>
+                        <th class="col2"></th>
+                        <th></th>
+                    </tr>
+            `;
+            
+            for(a = 0; a < cities.length; a++){
+                output += `
+                    <tr>
+                        <td><img src="img/${cities[a].flag}"/></td>
+                        <td>${cities[a].name}</td>
+                        <td>${getCurrentTime(cities[a].offset)}</td>
+                    </tr>
+                `;
+            }
+            output += `</table>`;
+            document.getElementById("output").innerHTML = output;
+        }
+
+        // Call the function when page loads
+        displayWorldTime();
+        
+        // Update time every second
+        setInterval(displayWorldTime, 1000);
+    </script>
+
+</body>
+</html>
